@@ -80,6 +80,30 @@ it('extrai trade de venda no formato real do PDF', function () {
     expect($trades[0]->operation)->toBe(OperationType::SELL);
 });
 
+it('extrai trades fracionários (qty+preco juntos ou separados por tab)', function () {
+    // qty e preco podem vir colados com espaço ou separados por tab (artefato do PDF)
+    $content = "Negocios realizados\n"
+        . "B3 RV LISTADO CFRACIONARIO BBSEGURIDADE ON NM\t@\t3 38,15\t114,45D\n"
+        . "B3 RV LISTADO CFRACIONARIO KEPLER WEBER ON NM\t@\t18\t6,83\t122,94D\n"
+        . "Resumo dos Negócios";
+
+    $parser = nubank_parser();
+    $ref    = new ReflectionMethod($parser, 'extractTrades');
+    $trades = $ref->invoke($parser, $content);
+
+    expect($trades)->toHaveCount(2)
+        ->and($trades[0]->operation)->toBe(OperationType::BUY)
+        ->and($trades[0]->market)->toBe('FRACIONARIO')
+        ->and($trades[0]->brokerAsset)->toBe('BBSEGURIDADE ON NM')
+        ->and($trades[0]->quantity)->toBe(3)
+        ->and($trades[0]->unitPrice)->toBe(38.15)
+        ->and($trades[0]->grossAmount)->toBe(114.45)
+        ->and($trades[1]->brokerAsset)->toBe('KEPLER WEBER ON NM')
+        ->and($trades[1]->quantity)->toBe(18)
+        ->and($trades[1]->unitPrice)->toBe(6.83)
+        ->and($trades[1]->grossAmount)->toBe(122.94);
+});
+
 // ---------------------------------------------------------------------------
 // extractSummary
 // ---------------------------------------------------------------------------

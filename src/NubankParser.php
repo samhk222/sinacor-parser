@@ -112,7 +112,7 @@ class NubankParser extends AbstractSinacorParser
     /** @return Trade[] */
     protected function extractTrades(string $content): array
     {
-        $start = strpos($content, 'Negocios realizados');
+        $start = strpos( $content, 'Negocios realizados');
         $end   = strpos($content, 'Resumo dos Negócios');
 
         if ($start === false || $end === false) {
@@ -123,16 +123,34 @@ class NubankParser extends AbstractSinacorParser
 
         $trades  = [];
 
-        // Cada linha: "B3 RV LISTADO CVISTA\tATIVO\t[OBS\t]QTD PRECO\tVALORD"
+        // Mercado à vista: "B3 RV LISTADO CVISTA\tATIVO\t[OBS\t]QTD PRECO\tVALORD"
         // O campo OBS (ex: @, #, @#, 2) é opcional — aparece entre o ativo e a quantidade
-        $pattern = '/B3\s+RV\s+LISTADO\s+([CV])VISTA\t(.+?)\t(?:[^\d\t][^\t]*)?\t?(\d+)\s+([\d.,]+)\t([\d.,]+)[DC]/u';
+        $vistaPattern = '/B3\s+RV\s+LISTADO\s+([CV])VISTA\t(.+?)\t(?:[^\d\t][^\t]*)?\t?(\d+)\s+([\d.,]+)\t([\d.,]+)[DC]/u';
 
-        preg_match_all($pattern, $section, $matches, PREG_SET_ORDER);
+        preg_match_all($vistaPattern, $section, $matches, PREG_SET_ORDER);
 
         foreach ($matches as $m) {
             $trades[] = new Trade(
                 operation:   OperationType::fromSinacor(strtoupper($m[1])),
                 market:      'VISTA',
+                brokerAsset: trim($m[2]),
+                quantity:    (int) $m[3],
+                unitPrice:   $this->parseMoney($m[4]),
+                grossAmount: $this->parseMoney($m[5]),
+            );
+        }
+
+        // Mercado fracionário: "B3 RV LISTADO CFRACIONARIO ATIVO\t[OBS\t]QTD[ \t]PRECO\tVALORD"
+        // O ativo fica na mesma "coluna" que o tipo de mercado (sem tab entre eles)
+        // QTD e PRECO podem ser separados por espaço ou por tab
+        $fracPattern = '/B3\s+RV\s+LISTADO\s+([CV])FRACIONARIO\s+(.+?)\t(?:[^\d\t][^\t]*)?\t?(\d+)[\s\t]+([\d.,]+)\t([\d.,]+)[DC]/u';
+
+        preg_match_all($fracPattern, $section, $matches, PREG_SET_ORDER);
+
+        foreach ($matches as $m) {
+            $trades[] = new Trade(
+                operation:   OperationType::fromSinacor(strtoupper($m[1])),
+                market:      'FRACIONARIO',
                 brokerAsset: trim($m[2]),
                 quantity:    (int) $m[3],
                 unitPrice:   $this->parseMoney($m[4]),
