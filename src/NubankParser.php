@@ -112,13 +112,15 @@ class NubankParser extends AbstractSinacorParser
     /** @return Trade[] */
     protected function extractTrades(string $content): array
     {
-        $start = strpos( $content, 'Negocios realizados');
-        $end   = strpos($content, 'Resumo dos Negócios');
-
-        if ($start === false || $end === false) {
+        if (
+            !preg_match('/Negocios\s+realizados/ui', $content, $sm, PREG_OFFSET_CAPTURE)
+            || !preg_match('/Resumo\s+dos\s+Negócios/ui', $content, $em, PREG_OFFSET_CAPTURE)
+        ) {
             return [];
         }
 
+        $start   = $sm[0][1];
+        $end     = $em[0][1];
         $section = substr($content, $start, $end - $start);
 
         $trades  = [];

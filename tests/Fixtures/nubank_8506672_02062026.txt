@@ -1,0 +1,83 @@
+NOTA DE NEGOCIAÇÃO
+Nr. Nota Folha Data pregão
+8506672 1 02/06/2026
+NU INVESTIMENTOS S.A - CTVM
+Rua Capote Valente, nº 39, 2º andar, conjunto 01, 6º andar, conjunto 09 e 8º andar, conjunto 03 - Pinheiros
+05409-000 - São Paulo - SP - BR
+Internet: https://nubank.com.br/nu/investimentos
+C.N.P.J.: 62.169.875/0001-79	Carta Patente: A-68/2438
+Ouvidoria: Tel. 0800-887-0463 (das 8h às 18h em dias úteis)	Contato: https://nubank.com.br/contatos#ouvidoria
+Cliente
+9999999 - 0 NOME DO CLIENTE
+RUA DO CLIENTE, 000
+30499999 - BELO HORIZONTE - MG
+C.P.F./C.N.P.J./C.V.M./C.O.B.
+000.000.000-00
+Código cliente	Assessor
+90 - 6 9999999 - 0	80
+Participante destino do repasse	Cliente	Valor	Custodiante	C.I.
+N
+Banco	Agência	Conta corrente	Acionista Administrador	Complemento nome	P.Vinc.
+N
+Negocios realizados
+QNegociação C/VTipo mercado PrazoEspecificação do título	Obs. (*)Quantidade Preço / Ajuste Valor Operação / Ajuste D/C
+B3 RV LISTADO CFRACIONARIO BBSEGURIDADE ON ATZ NM	@	5 35,24	176,20D
+B3 RV LISTADO CFRACIONARIO ENGIE BRASIL ON NM	@	5 33,86	169,30D
+B3 RV LISTADO CFRACIONARIO ITAUSA PN EJ N1	@	6 12,96	77,76D
+B3 RV LISTADO CFRACIONARIO ITAUSA PN EJ N1	@	4 12,96	51,84D
+B3 RV LISTADO CFRACIONARIO ITAUSA PN EJ N1	@	4 12,96	51,84D
+B3 RV LISTADO CFRACIONARIO KEPLER WEBER ON NM	@	6	6,43	38,58D
+B3 RV LISTADO CFRACIONARIO KEPLER WEBER ON NM	@	21	6,43	135,03D
+B3 RV LISTADO CFRACIONARIO MARCOPOLO PN N2	@	3	5,98	17,94D
+B3 RV LISTADO CFRACIONARIO PETROBRAS PN EJ N2	@	3 41,59	124,77D
+B3 RV LISTADO CFRACIONARIO TAESA UNT N2	@	5 39,31	196,55D
+B3 RV LISTADO CFRACIONARIO TELEF BRASIL ON ERJ	@	2 33,95	67,90D
+B3 RV LISTADO CFRACIONARIO TELEF BRASIL ON ERJ	@	2 33,95	67,90D
+B3 RV LISTADO CFRACIONARIO UNIFIQUE ON NM	@	5	6,37	31,85D
+B3 RV LISTADO CVISTA	FII GUARDIAN CI ER	@	60	8,25	495,00D
+B3 RV LISTADO CVISTA	INVESTO WRLD CI	@	6 143,98	863,88D
+B3 RV LISTADO CVISTA	IT NOW IDIV CI	@	8 123,49	987,92D
+B3 RV LISTADO CVISTA	TREND OURO CI	@	23 23,37	537,51D
+Resumo dos Negócios	Resumo Financeiro	D/C
+Debêntures	0,00
+Vendas à vista	0,00
+Compras à vista	4.091,77
+Opções - compras	0,00
+Opções - vendas	0,00
+Operações à termo	0,00
+Valor das oper. c/ títulos públ. (v. nom.)	0,00
+Valor das operações	4.091,77
+Clearing
+Valor líquido das operações	4.091,77D
+Taxa de liquidação/CCP	0,91D
+Taxa de Registro	0,00D
+Total	4.092,68D
+Bolsa
+Taxa de termo/opções	0,00D
+Taxa A.N.A.	0,00D
+Emolumentos	0,20D
+Total	0,20D
+Especificações diversas
+A coluna Q indica liquidação no Agente do Qualificado.
+Última Atualização: 02/06/2026 16:03:52
+Depositária
+Taxa de Transferência de Ativos	0,10D
+Corretagem / Despesas
+Clearing	0,00D
+Execução	0,00D
+Execução casa	0,00D
+ISS ( SÃO PAULO )	0,00
+
+Outras	0,00D
+Total	0,00D
+Líquido para 05/06/2026	4.092,98D
+(*) - Observações:	A - Posição Futuro	T - Liquidação pelo Bruto
+2 - Corretora ou pessoa vinculada atuou na contra parte.C - Clubes e Fundos de Ações I - POP
+# - Negócio direto	P - Carteira Própria @ - Taxa de Transferência de Ativo
+8 - Liquidação Institucional.	H - Home Broker
+D - Day-Trade	X - Box
+F - Cobertura	Y - Desmanche de Box
+B - Debêntures	L - Precatório
+Observação: (1) As operações a futuro não são computadas no líquido da fatura
+NU INVESTIMENTOS S.A - CTVM
+Capitais e regiões metropolitanas: 4020-0185 | Demais localidades: 0800-591-2117 | Ouvidoria: 0800-887-0463

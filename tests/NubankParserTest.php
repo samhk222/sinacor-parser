@@ -104,6 +104,31 @@ it('extrai trades fracionários (qty+preco juntos ou separados por tab)', functi
         ->and($trades[1]->grossAmount)->toBe(122.94);
 });
 
+it('extrai trades de vista e fracionários na mesma nota', function () {
+    $content = "Negocios realizados\n"
+        . "B3 RV LISTADO CVISTA\tISHARE SP500 CI\t@#\t2 376,10\t752,20D\n"
+        . "B3 RV LISTADO VVISTA\tIVVB11\t5 397,00\t1985,00C\n"
+        . "B3 RV LISTADO CFRACIONARIO BBSEGURIDADE ON NM\t@\t3 38,15\t114,45D\n"
+        . "B3 RV LISTADO VFRACIONARIO KEPLER WEBER ON NM\t@\t18\t6,83\t122,94C\n"
+        . "Resumo dos Negócios";
+
+    $parser = nubank_parser();
+    $ref    = new ReflectionMethod($parser, 'extractTrades');
+    $trades = $ref->invoke($parser, $content);
+
+    expect($trades)->toHaveCount(4)
+        ->and($trades[0]->market)->toBe('VISTA')
+        ->and($trades[0]->operation)->toBe(OperationType::BUY)
+        ->and($trades[0]->brokerAsset)->toBe('ISHARE SP500 CI')
+        ->and($trades[1]->operation)->toBe(OperationType::SELL)
+        ->and($trades[1]->brokerAsset)->toBe('IVVB11')
+        ->and($trades[2]->market)->toBe('FRACIONARIO')
+        ->and($trades[2]->brokerAsset)->toBe('BBSEGURIDADE ON NM')
+        ->and($trades[3]->market)->toBe('FRACIONARIO')
+        ->and($trades[3]->operation)->toBe(OperationType::SELL)
+        ->and($trades[3]->brokerAsset)->toBe('KEPLER WEBER ON NM');
+});
+
 // ---------------------------------------------------------------------------
 // extractSummary
 // ---------------------------------------------------------------------------
