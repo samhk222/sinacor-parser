@@ -1,0 +1,67 @@
+NOTA DE CORRETAGEM
+Nr. Nota Folha Data pregão
+9678267 1 30/06/2026
+NU INVESTIMENTOS S.A - CTVM
+Rua Capote Valente, nº 39, 2º andar, conjunto 01, 6º andar, conjunto 09 e 8º andar, conjunto 03 - Pinheiros
+05409-000 - São Paulo - SP - BR
+Internet: https://nubank.com.br/nu/investimentos
+C.N.P.J.: 62.169.875/0001-79	Carta Patente: A-68/2438
+Ouvidoria: Tel. 0800-887-0463 (das 8h às 18h em dias úteis)	Contato: https://nubank.com.br/contatos#ouvidoria
+Cliente
+9999999 - 0 NOME DO CLIENTE
+RUA DO CLIENTE, 000
+30499999 - BELO HORIZONTE - MG
+C.P.F./C.N.P.J./C.V.M./C.O.B.
+000.000.000-00
+Código cliente	Assessor
+90 - 6 9999999 - 0	80
+Participante destino do repasse	Cliente	Valor	Custodiante	C.I.
+N
+Banco	Agência	Conta corrente	Acionista Administrador	Complemento nome	P.Vinc.
+N
+Negocios realizados
+QNegociação C/VTipo mercado PrazoEspecificação do título	Obs. (*)Quantidade Preço / Ajuste Valor Operação / Ajuste D/C
+B3 RV LISTADO VVISTA	TREND OURO CI	@	314 21,64	6.794,96C
+Resumo dos Negócios	Resumo Financeiro	D/C
+Debêntures	0,00
+Vendas à vista	6.794,96
+Compras à vista	0,00
+Opções - compras	0,00
+Opções - vendas	0,00
+Operações à termo	0,00
+Valor das oper. c/ títulos públ. (v. nom.)	0,00
+Valor das operações	6.794,96
+Clearing
+Valor líquido das operações	6.794,96C
+Taxa de liquidação/CCP	1,52D
+Taxa de Registro	0,00D
+Total	6.793,44C
+Bolsa
+Taxa de termo/opções	0,00D
+Taxa A.N.A.	0,00D
+Emolumentos	0,33D
+Total	0,33D
+Especificações diversas
+A coluna Q indica liquidação no Agente do Qualificado.
+Última Atualização: 30/06/2026 15:29:26
+Depositária
+Taxa de Transferência de Ativos	0,17D
+Corretagem / Despesas
+Clearing	0,00D
+Execução	0,00D
+Execução casa	0,00D
+ISS ( SÃO PAULO )	0,00
+
+Outras	0,00D
+Total	0,00D
+Líquido para 02/07/2026	6.792,94C
+(*) - Observações:	A - Posição Futuro	T - Liquidação pelo Bruto
+2 - Corretora ou pessoa vinculada atuou na contra parte.C - Clubes e Fundos de Ações I - POP
+# - Negócio direto	P - Carteira Própria @ - Taxa de Transferência de Ativo
+8 - Liquidação Institucional.	H - Home Broker
+D - Day-Trade	X - Box
+F - Cobertura	Y - Desmanche de Box
+B - Debêntures	L - Precatório
+Observação: (1) As operações a futuro não são computadas no líquido da fatura
+NU INVESTIMENTOS S.A - CTVM
+Capitais e regiões metropolitanas: 4020-0185 | Demais localidades: 0800-591-2117 | Ouvidoria: 0800-887-0463
