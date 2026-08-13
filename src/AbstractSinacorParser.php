@@ -117,9 +117,10 @@ abstract class AbstractSinacorParser implements BrokerageNoteParserInterface
      */
     protected function splitNoteBlocks(string $text): array
     {
-        // Separador padrão SINACOR
+        // Separador padrão SINACOR ("NOTA DE CORRETAGEM" no padrão oficial;
+        // "NOTA DE NEGOCIAÇÃO" em algumas variações)
         $blocks = preg_split(
-            '/(?=NOTA\s+DE\s+NEGOCIAÇÃO)/u',
+            '/(?=NOTA\s+DE\s+(?:CORRETAGEM|NEGOCIAÇÃO))/u',
             $text,
             -1,
             PREG_SPLIT_NO_EMPTY
