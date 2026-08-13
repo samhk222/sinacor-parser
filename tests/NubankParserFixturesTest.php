@@ -297,6 +297,34 @@ dataset('notasReais', function () {
             'first_qty'       => 46,
         ],
     ],
+    'nubank_42421_10082026' => [
+        'nubank_42421_10082026',
+        [
+            'note'            => '42421',
+            'trade_date'      => '2026-08-10',
+            'settlement_date' => '2026-08-12',
+            'trades'          => 3,
+            'quantity'        => 9,
+            'gross'           => 613.47,
+            'first_asset'     => 'IT NOW IDIV CI',
+            'first_op'        => 'BUY',
+            'first_qty'       => 3,
+        ],
+    ],
+    'nubank_28852_11082026' => [
+        'nubank_28852_11082026',
+        [
+            'note'            => '28852',
+            'trade_date'      => '2026-08-11',
+            'settlement_date' => '2026-08-13',
+            'trades'          => 10,
+            'quantity'        => 84,
+            'gross'           => 1527.31,
+            'first_asset'     => 'FII GUARDIAN CI ER',
+            'first_op'        => 'BUY',
+            'first_qty'       => 8,
+        ],
+    ],
     ];
 });
 
@@ -353,6 +381,8 @@ it('divide e parseia múltiplas notas de um mesmo documento', function () {
         'nubank_23784_30092025',
         'nubank_864538_14112025',
         'nubank_1547708_05122025',
+        'nubank_42421_10082026',
+        'nubank_28852_11082026',
     ];
 
     $texto = implode("\n", array_map(
@@ -364,13 +394,13 @@ it('divide e parseia múltiplas notas de um mesmo documento', function () {
     $split  = new ReflectionMethod($parser, 'splitNoteBlocks');
     $blocos = $split->invoke($parser, $texto);
 
-    expect($blocos)->toHaveCount(9);
+    expect($blocos)->toHaveCount(11);
 
     $notes = array_map(
         fn(string $b) => (new ReflectionMethod($parser, 'parseNote'))->invoke($parser, $b),
         $blocos
     );
 
-    expect(count($notes))->toBe(9)
-        ->and(array_sum(array_map(fn($n) => count($n->trades), $notes)))->toBe(29);
+    expect(count($notes))->toBe(11)
+        ->and(array_sum(array_map(fn($n) => count($n->trades), $notes)))->toBe(42);
 });
